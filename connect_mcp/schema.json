@@ -1,0 +1,79 @@
+{
+  "database": "dev_portaldata_sda",
+  "tables": [
+    {
+      "name": "mmerk",
+      "description": "Master data merk alat berat.",
+      "columns": {
+        "id": "Primary Key unik merk",
+        "namaMerk": "Nama brand/merk (contoh: PINDAD, KOMATSU)",
+        "type": "Kategori merk"
+      }
+    },
+    {
+      "name": "talatberat",
+      "description": "Tabel transaksi unit alat berat.",
+      "columns": {
+        "id": "Primary Key unit",
+        "nomorAlat": "Nomor fisik alat",
+        "idMerk": "Foreign Key merujuk ke mmerk.id",
+        "kondisi": "Status kondisi alat",
+        "lokasiOperasi": "Posisi alat saat ini"
+      }
+    },
+    {
+      "name": "tcctv",
+      "description": "Data inventaris CCTV pemantauan.",
+      "columns": {
+        "idCctv": "Primary Key",
+        "lokasi": "Titik pasang",
+        "kondisi": "Status fungsi",
+        "link": "URL Streaming"
+      }
+    },
+    {
+      "name": "tpompa",
+      "description": "Data teknis rumah pompa dan sarana pendukungnya.",
+      "columns": {
+        "idPompa": "Primary Key unik rumah pompa",
+        "namaPompa": "Nama rumah pompa (contoh: Pompa Pluit)",
+        "alamat": "Lokasi detail rumah pompa",
+        "jumlahKapasitas": "Jumlah unit pompa",
+        "totalKapasitas": "Kapasitas total (m3/s)",
+        "kapasitas": "Kapasitas per unit",
+        "genset": "Ketersediaan/kapasitas genset",
+        "kondisi": "Status operasional rumah pompa",
+        "jmlPompaRusak": "Jumlah unit pompa yang tidak berfungsi",
+        "latitude": "Koordinat Lintang",
+        "longitude": "Koordinat Bujur",
+        "namaKordinator": "Nama penanggung jawab lapangan",
+        "noHpKordinator": "Nomor kontak darurat kordinator"
+      }
+    },{
+      "name": "twaduk",
+      "description": "Data inventaris waduk, situ, dan embung termasuk luas lahan dan status pembangunan.",
+      "columns": {
+        "idWaduk": "Primary Key unik waduk",
+        "namaWaduk": "Nama waduk/situ/embung",
+        "jenis": "Kategori perairan (Waduk/Situ/Embung)",
+        "luasTotal": "Luas keseluruhan lahan (m2)",
+        "volume": "Kapasitas tampung air",
+        "statusPembangunan": "Tahap pembangunan (Sudah Selesai/Progres)",
+        "statusKepemilikanAset": "Instansi pemilik aset",
+        "alamat": "Lokasi fisik waduk",
+        "latitude": "Koordinat lintang",
+        "longitude": "Koordinat bujur",
+        "fungsional": "Status fungsi saat ini (Berfungsi/Tidak)",
+        "pompa": "Keterangan ketersediaan pompa di waduk"
+      }
+    }
+  ],
+  "instructions": "Jika user bertanya tentang 'Situ' atau 'Embung', arahkan query ke tabel 'twaduk' karena tabel tersebut mencakup semua jenis badan air tersebut.",
+  "relationships": [
+    {
+      "from": "talatberat.idMerk",
+      "to": "mmerk.id",
+      "description": "Relasi untuk mendapatkan informasi merk dari unit alat berat"
+    }
+  ]
+}
